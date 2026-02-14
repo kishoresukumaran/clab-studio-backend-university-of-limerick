@@ -137,11 +137,7 @@ app.post('/api/containerlab/deploy', upload.single('file'), async (req, res) => 
             res.write('Connecting to server...\n');
             await ssh.connect({
                 ...sshConfig,
-                host: serverIp,
-                username: username,    
-                password: 'ul678clab',
-                tryKeyboard: true,
-                readyTimeout: 5000
+                host: serverIp
             });
             res.write('Connected successfully\n');
         } catch (error) {
@@ -245,11 +241,7 @@ app.post('/api/containerlab/destroy', async (req, res) => {
             res.write('Connecting to server...\n');
             await ssh.connect({
                 ...sshConfig,
-                host: serverIp,
-                username: username,    
-                password: 'ul678clab',
-                tryKeyboard: true,
-                readyTimeout: 5000
+                host: serverIp
             });
             res.write('Connected successfully\n');
         } catch (error) {
@@ -328,11 +320,7 @@ app.post('/api/containerlab/reconfigure', upload.single('file'), async (req, res
             res.write('Connecting to server...\n');
             await ssh.connect({
                 ...sshConfig,
-                host: serverIp,
-                username: username,    
-                password: 'ul678clab',
-                tryKeyboard: true,
-                readyTimeout: 5000
+                host: serverIp
             });
             res.write('Connected successfully\n');
         } catch (error) {
@@ -432,11 +420,7 @@ app.post('/api/containerlab/save', async (req, res) => {
             res.write('Connecting to server...\n');
             await ssh.connect({
                 ...sshConfig,
-                host: serverIp,
-                username: username,    
-                password: 'ul678clab',
-                tryKeyboard: true,
-                readyTimeout: 5000
+                host: serverIp
             });
             res.write('Connected successfully\n');
         } catch (error) {
@@ -507,9 +491,7 @@ app.get('/api/ports/free', async (req, res) => {
         try {
             await ssh.connect({
                 ...sshConfig,
-                host: serverIp,
-                username: username,    
-                password: 'ul678clab'
+                host: serverIp
             });
 
             const findPortsScript = `
@@ -574,14 +556,11 @@ app.get('/api/files/list', async (req, res) => {
 
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
 
     const { stdout } = await ssh.execCommand(`ls -la ${path}`, { cwd: '/' });
@@ -624,14 +603,11 @@ app.get('/api/files/read', async (req, res) => {
 
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
 
     const { stdout } = await ssh.execCommand(`cat ${path}`, { cwd: '/' });
@@ -663,14 +639,11 @@ app.post('/api/files/save', upload.single('file'), async (req, res) => {
     
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
   
     // Use the path provided by the user
@@ -722,14 +695,11 @@ app.post('/api/files/upload', upload.single('file'), async (req, res) => {
     
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
     
     // Ensure target directory exists
@@ -782,14 +752,11 @@ app.delete('/api/files/delete', async (req, res) => {
     
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
     
     // Delete the file or directory
@@ -838,14 +805,11 @@ app.post('/api/files/createDirectory', async (req, res) => {
     
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
     
     // Get user info to verify connection
@@ -900,14 +864,11 @@ app.post('/api/files/createFile', async (req, res) => {
     
     const ssh = new NodeSSH();
     
-    // Connect with the actual user credentials
-    console.log(`Connecting as user: ${username}`);
+    // Connect with the service account credentials
+    console.log(`Connecting as service user: ${sshConfig.username}`);
     await ssh.connect({
       host: serverIp,
-      username: username,
-      password: 'ul678clab', // Assuming all users have the same password
-      tryKeyboard: true,
-      readyTimeout: 5000
+      ...sshConfig
     });
     
     // Create the file
@@ -995,11 +956,7 @@ app.post('/api/files/copyPaste', async (req, res) => {
             // Connect to the source server (assuming it's the same as the destination server for simplicity)
             await ssh.connect({
                 ...sshConfig,
-                host: sourceServerIp, // Connect to source server
-                username: username,    
-                password: 'ul678clab',
-                tryKeyboard: true,
-                readyTimeout: 5000
+                host: sourceServerIp // Connect to source server
             });
         } catch (error) {
             return res.status(500).json({ error: `Failed to connect to server: ${error.message}` });
@@ -1047,11 +1004,8 @@ app.post('/api/files/rename', async (req, res) => {
     try {
         const ssh = new NodeSSH();
         await ssh.connect({
-            host: serverIp,
-            username: username,
-            password: 'ul678clab',
-            tryKeyboard: true,
-            readyTimeout: 5000
+            ...sshConfig,
+            host: serverIp
         });
 
         const command = `mv "${oldPath}" "${newPath}"`;
@@ -1113,9 +1067,6 @@ app.post('/api/git/clone', async (req, res) => {
       await ssh.connect({
         ...sshConfig,
         host: serverIp,
-        username: username,    
-        password: 'ul678clab',
-        tryKeyboard: true,
         readyTimeout: 10000
       });
       log('Connected successfully');

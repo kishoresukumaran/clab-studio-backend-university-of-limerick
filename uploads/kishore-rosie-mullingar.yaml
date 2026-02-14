@@ -1,0 +1,6 @@
+name: "kishore-rosie-mullingar"
+topology:
+  nodes:
+    ceos1:
+      kind: "ceos"
+      image: "arista_ceos:4.35.1F"

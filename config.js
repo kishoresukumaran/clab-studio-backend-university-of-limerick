@@ -1,12 +1,14 @@
 // Configuration for containerlab-api
+// Values are read from environment variables with fallback defaults
+// Update /opt/clab-config.env and run setup-clab-studio.sh to change settings
 module.exports = {
   // Server IP where this service is running
-  serverIp: '10.150.48.133',  // This will be updated during installation
-  
-  // API port settingssudo git add
-  expressApiPort: 3001,
-  containerLabApiPort: 8080,
-  
+  serverIp: process.env.SERVER_IP || '10.83.12.237',
+
+  // API port settings
+  expressApiPort: parseInt(process.env.BACKEND_API_PORT || '3001', 10),
+  containerLabApiPort: parseInt(process.env.CONTAINERLAB_API_PORT || '8080', 10),
+
   // Default directory structure
-  baseTopologyDirectory: '/home/clab_nfs_share/containerlab_topologies'
+  baseTopologyDirectory: process.env.TOPOLOGY_PATH || '/home/clab_nfs_share/containerlab_topologies'
 }; 
